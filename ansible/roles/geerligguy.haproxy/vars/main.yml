@@ -1,0 +1,6 @@
+haproxy_backend_servers:
+ - name: app1 
+   address: 10.8.112.91:80
+ - name: app2
+   address: 10.8.112.98:80 
+

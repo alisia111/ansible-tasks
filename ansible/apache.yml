@@ -1,0 +1,4 @@
+- name: Create and Work with Roles
+  hosts: webservers
+  roles: 
+   - sample-apache

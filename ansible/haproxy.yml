@@ -1,0 +1,15 @@
+- name: haproxy playbook
+  hosts: proxy
+  become: true
+  tasks:
+    - name: allow incoming traffic on port 80
+      firewalld:
+        port: 80/tcp
+        permanent: true
+        state: enabled
+      notify: restart firewall 
+    - name: run haproxy role
+      import_role:
+        name: geerlingguy.haproxy
+
+

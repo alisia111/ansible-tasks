@@ -1,0 +1,16 @@
+- name: Regular tasks play
+  hosts: proxy
+  tasks:
+   - name: install cron
+     dnf:
+       name: cronie
+       state: latest
+   - name: create root crontab to run every hour
+     cron:
+       name: append date logs
+       hour: "*/24"
+       user: root
+       job: "/usr/bin/date >> /var/log/time.log"
+
+  become: true
+  become_user: root  

@@ -1,0 +1,5 @@
+---
+- name: restart haproxy
+  service: name=haproxy state=restarted
+- name: restart firewall
+  service: name=firewalld state=restarted

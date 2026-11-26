@@ -1,0 +1,31 @@
+---
+# tasks file for sample-apache
+
+- name: apache tasks
+  block:
+   - name: install httpd, mod-ssl and php packages
+     dnf: 
+       name: 
+        - httpd
+        - mod_ssl
+        - php
+       state: latest
+   - name: Apache service enabled and running
+     service:
+       name: httpd
+       enabled: true
+       state: started
+   - name: allow traffic on http/s ports
+     firewalld: 
+       port: "{{ item }}/tcp"
+       permanent: true
+       state: enabled
+     loop: [80, 443]
+   - name: create index file
+     template:
+       src: index.html.j2
+       dest: /var/www/html/index.html
+     notify: Restart apache service
+  become: true
+  become_user: root 
+

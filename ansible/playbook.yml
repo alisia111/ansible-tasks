@@ -1,0 +1,36 @@
+- name: My first play
+  hosts: ansible4.hl.local
+  vars_prompt: 
+   - name: upassword
+     prompt: enter password
+
+  tasks:
+   - name: delete user if exists
+     user: 
+       name: automation
+       state: absent
+       remove: yes
+
+   - name: Make sure we have a 'wheel' group
+     group:
+       name: wheel
+       state: present
+
+   - name: Allow 'wheel' group to have passwordless sudo
+     lineinfile:
+       dest: /etc/sudoers
+       state: present
+       regexp: '^%wheel'
+       line: '%wheel ALL=(ALL) NOPASSWD: ALL'
+       validate: 'visudo -cf %s'
+
+   - name: create automation user 
+     user: 
+       name: automation
+       state: present
+       groups: wheel
+       append: yes
+       createhome: true
+       password: "{{ upassword | password_hash('sha512') }}"
+  become: true
+  become_user: root
