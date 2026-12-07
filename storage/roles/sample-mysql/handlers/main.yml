@@ -1,6 +1,6 @@
 ---
 # handlers file for sample-mysql
-- name: Restart mysql
+- name: Restart MySQL
   service:
     name: mysqld
     state: restarted
