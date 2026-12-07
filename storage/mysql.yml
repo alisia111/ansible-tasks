@@ -1,0 +1,5 @@
+- name: run mysql role
+  hosts: database
+  tasks:
+   - import_role: 
+       name: sample-mysql
